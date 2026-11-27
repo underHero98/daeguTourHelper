@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>Daegu Hotels</title>
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+
+
+
+    <!-- Favicons -->
+    <link href="assets/img/favicon.png" rel="icon">
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+          rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <!-- Template Main CSS File -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="/css/hotel.css" rel="stylesheet">
+
+    <script src="/js/map.js"></script>
+    <script type="text/javascript"
+            th:src="|//dapi.kakao.com/v2/maps/sdk.js?appkey=${@environment.getProperty('KAKAO_MAP_JS_KEY')}&libraries=services|"></script>
+
+
+</head>
+
+<body style="overflow: hidden">
+
+<!-- ======= Header ======= -->
+<header id="header" class="fixed-top header-inner-pages">
+    <div class="container d-flex align-items-center justify-content-lg-between">
+
+        <h1 class="logo me-auto me-lg-0"><a href="/">DGT_Helper<span>.</span></a></h1>
+        <nav id="navbar" class="navbar order-last order-lg-0">
+            <ul>
+                <li><a class="nav-link scrollto" href="/#hero">Home</a></li>
+                <li><a class="nav-link scrollto" href="/#about">About</a></li>
+                <li><a class="nav-link scrollto active" href="/#services">Hotel</a></li>
+                <li><a class="nav-link scrollto" href="/#tours">Tour</a></li>
+                <li><a class="nav-link scrollto" href="/#portfolio">Food</a></li>
+
+                <th:block th:if="${session.memberInfo==null}">
+                    <a class="nav-link scrollto" href="/#contact">Sign-In</a>
+                    <a class="nav-link scrollto" href="/#sign_in_x">Sign-Up</a>
+                </th:block>
+
+                <th:block class="get-started-btn scrollto" th:unless="${session.memberInfo==null}">
+                    <span th:text="'&nbsp;&nbsp;&nbsp;&nbsp;'+${session.memberInfo.name + '님 환영합니다!'}"
+                          style="color: white; font: bold"></span>
+                    <a href="/logout" style="text-decoration: none">로그아웃</a>
+                </th:block>
+            </ul>
+            <i class="bi bi-list mobile-nav-toggle"></i>
+        </nav><!-- .navbar -->
+        <a class="get-started-btn scrollto" href="/board">Community Board</a>
+    </div>
+
+</header><!-- End Header -->
+
+<main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <section class="breadcrumbs">
+
+        <div class="container">
+
+            <div class="d-flex justify-content-between align-items-center">
+                <h2>Daegu Hotels</h2>
+                <ol>
+                    <li><a href="/">Home</a></li>
+                    <li>Hotel Page</li>
+                </ol>
+            </div>
+
+        </div>
+    </section><!-- End Breadcrumbs -->
+
+    <section class="inner-page">
+
+        <div class="container" style="display: flex; flex-wrap: wrap; gap: 1em;">
+            <p>
+            </p>
+            <div id="map"></div>
+            <div class="band">
+
+                <div class="item-2" th:each="hotelList : ${hotelList}">
+                    <a class="card">
+                        <div class="thumb"
+                             th:style="'background-image:url(' + ${hotelList.imgUrl} + '); background-size: cover;'"></div>
+                        <article>
+                            <h1 th:text="${hotelList.name}"></h1>
+<!--                            <p th:text="${hotelList.service}"></p>-->
+                            <p th:text="${hotelList.facilities}"></p>
+                            <span th:text="${hotelList.address}"></span>
+                        </article>
+                    </a>
+                </div>
+
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+<!--<div id="map"></div>-->
+
+<!--<div class="map_wrap">-->
+<!--    <div id="map" style="width:100%;height:100%;position:relative;overflow:hidden;"></div>-->
+
+<!--    <div id="menu_wrap" class="bg_white">-->
+<!--        <div class="option">-->
+<!--            <div>-->
+<!--                <form onsubmit="searchPlaces(); return false;">-->
+<!--                    키워드 : <input type="text" value="이태원 맛집" id="keyword" size="15">-->
+<!--                    <button type="submit">검색하기</button>-->
+<!--                </form>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <hr>-->
+<!--        <ul id="placesList"></ul>-->
+<!--        <div id="pagination"></div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<div id="preloader"></div>
+<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+        class="bi bi-arrow-up-short"></i></a>
+
+<!-- Vendor JS Files -->
+<script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+<script src="assets/vendor/aos/aos.js"></script>
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+<script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+<script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+<script src="assets/vendor/php-email-form/validate.js"></script>
+
+<!-- Template Main JS File -->
+<script src="assets/js/main.js"></script>
+
+</body>
+<!--<script src="/js/map.js"></script>-->
+
+</html>

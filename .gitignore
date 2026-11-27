@@ -1,0 +1,13 @@
+
+# Local credentials and build output
+**/Res_keys.properties
+**/application-local.y*
+.env
+.env.*
+!.env.example
+.gradle/
+build/
+out/
+.idea/
+uploads/
+.DS_Store

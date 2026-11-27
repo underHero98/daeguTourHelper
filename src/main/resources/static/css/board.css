@@ -1,0 +1,232 @@
+#board-container {
+    margin: auto;
+    /*width: 100vh;*/
+    width: 50%;
+
+}
+
+#boardList {
+    border: 4px solid rgb(255, 196, 81);
+    margin-bottom: 50px;
+    padding: 20px;
+    box-sizing: border-box;
+    /*max-height: 600px;*/
+    /*background: #777777;*/
+    /*background: rgba(0, 0, 0, 0.7);*/
+    /*color: white;*/
+    border-radius: 10px 10px;
+
+}
+
+.getImg {
+    width: 100%;
+    height: 100%;
+    /*position: absolute;*/
+    /*transform: translate(-50%, -50%);*/
+    /*margin: auto;*/
+    /*text-align: center;*/
+    /*object-fit: contain;*/
+}
+
+
+#imgBox {
+    width: 500px;
+    height: 500px;
+    /*width: 70%;*/
+    /*min-height: 500px;*/
+    /*position: relative;*/
+    /*overflow : hidden;*/
+}
+
+#img-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.boardBtn {
+    border: none;
+    background: unset;
+    width: 40px;
+    height: 40px;
+}
+
+.boardBtn:hover {
+    border-radius: 50%;
+    /*background: #0dcaf0;*/
+    background-color: rgba(255, 196, 81, 0.5);
+}
+
+#nameDiv {
+    display: flex;
+}
+
+#nameDiv > span {
+    font-size: large;
+    font-weight: bold;
+    /*border-bottom: 1px solid gray;*/
+}
+
+.dropdown {
+
+    /*background: #0dcaf0;*/
+}
+
+.dropdown > button {
+    background: unset;
+    border: none;
+    border-radius: 50%;
+}
+
+.dropdown > button:hover {
+    border-radius: 50%;
+    /*background: #0dcaf0;*/
+    background-color: rgba(255, 196, 81, 0.5);
+}
+
+/*.swiper-slide-box img{*/
+/*    width: 100px;*/
+/*    height: 100px;*/
+/*}*/
+.commentBox {
+    display: flex;
+}
+
+input {
+    border-width: 0 0 1px;
+    width: 80%;
+    background: unset;
+}
+
+input:focus {
+    outline: none;
+}
+
+.commentRegiBox {
+    display: none;
+    justify-content: flex-end;
+}
+
+.commentRegiBox button {
+    border-radius: 50%;
+    border: unset;
+    margin: 5px;
+    background: unset;
+}
+
+.commentRegiBox button:hover {
+    background: rgb(255, 196, 81);
+}
+
+.commentMemberName {
+    font-weight: bold;
+}
+.deleteComment{
+    float : right;
+    font-size: smaller;
+    cursor: pointer;
+    padding-right: 10px;
+    text-decoration: none;
+    color: black;
+}
+.deleteComment:link{
+    text-decoration: none;
+    color: black;
+}
+.deleteComment:visited{
+    text-decoration: none;
+    color: black;
+}
+.deleteComment:hover{
+    text-decoration: none;
+    color: black;
+}
+.deleteComment:active{
+    text-decoration: none;
+    color: black;
+}
+
+.commentView {
+    border-radius: 10px 10px;
+    /*background: rgb(255, 196, 81);*/
+    /*border: 2px solid rgba(255, 196, 81, 0.5);;*/
+    background: rgba(255, 196, 81, 0.5);
+    margin-top: 10px;
+    padding-left: 10px;
+}
+
+.boardContent {
+    padding: 10px;
+}
+
+.swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.swiper-wrapper {
+    height: 500px !important;
+}
+
+.boardHeart {
+    background: unset;
+    border: unset;
+}
+
+.myBoardBox {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.allBoard{
+    padding-left: 10px;
+    margin-right: 15px;
+    font-size: smaller;
+    cursor: pointer;
+}
+.myWriteBoard {
+    /*border: 2px solid rgba(0, 0, 0, 0.8);*/
+    /*background: rgba(0, 0, 0, 0.8);*/
+    /*color: white;*/
+    /*border-radius: 10px 10px;*/
+    /*padding-left: 10px;*/
+    margin-right: 15px;
+    font-size: smaller;
+    cursor: pointer;
+}
+
+.myLikeBoard {
+    /*border: 2px solid rgb(255, 196, 81);*/
+    /*border-radius: 10px 10px;*/
+    font-size: smaller;
+    cursor: pointer;
+}
+
+/*.bi bi-heart-fill{*/
+/*    !*color: crimson !important;*!*/
+/*    !*font-size: 22px !important;*!*/
+/*    !*line-height: 22px !important;*!*/
+/*    color:crimson;*/
+/*}*/
+/*.bi bi-heart{*/
+/*    !*color: crimson !important;*!*/
+/*    font-size: 22px !important;*/
+/*    line-height: 22px!important;;*/
+/*    color:crimson !important;;*/
+/*}*/

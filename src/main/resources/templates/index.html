@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>DGT_HELPER</title>
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+
+    <!-- Favicons -->
+    <link href="assets/img/favicon.png" rel="icon">
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+          rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="/css/home.css" rel="stylesheet">
+
+    <!-- Template Main CSS File -->
+    <link href="assets/css/style.css" rel="stylesheet">
+
+    <!-- =======================================================
+    * Template Name: Gp
+    * Updated: Sep 18 2023 with Bootstrap v5.3.2
+    * Template URL: https://bootstrapmade.com/gp-free-multipurpose-html-bootstrap-template/
+    * Author: BootstrapMade.com
+    * License: https://bootstrapmade.com/license/
+    ======================================================== -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script src="/js/login.js"></script>
+    <script src="/js/register.js"></script>
+
+    <!-- ======= getBootStrap =======-->
+    <!--    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css"-->
+    <!--          integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">-->
+    <!--    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"-->
+    <!--            integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"-->
+    <!--            crossorigin="anonymous"></script>-->
+
+
+</head>
+
+<body>
+
+<!-- ======= Header ======= -->
+<header id="header" class="fixed-top ">
+    <div class="container d-flex align-items-center justify-content-lg-between">
+
+        <h1 class="logo me-auto me-lg-0"><a href="/">DGT_Helper<span>.</span></a></h1>
+        <!-- Uncomment below if you prefer to use an image logo -->
+        <!-- <a href="index.html" class="logo me-auto me-lg-0"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+
+        <nav id="navbar" class="navbar order-last order-lg-0">
+            <ul>
+                <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
+                <li><a class="nav-link scrollto" href="#about">About</a></li>
+                <li><a class="nav-link scrollto" href="#services">Hotel</a></li>
+                <li><a class="nav-link scrollto" href="#tours">Tour</a></li>
+                <li><a class="nav-link scrollto " href="#portfolio">Food</a></li>
+
+                <!--                <th:block th:if="${session.memberInfo==null}">-->
+                <!--                    <li><a class="nav-link scrollto" href="#contact">Login</a></li>-->
+                <!--                    <a class="get-started-btn scrollto" href="#sign_in_x">Sign-Up</a>-->
+                <!--                </th:block>-->
+                <th:block th:if="${session.memberInfo==null}">
+                    <!--      <a href="#about" class="get-started-btn scrollto">Login</a>-->
+                    <a class="nav-link scrollto" href="#contact">Sign-In</a>
+                    <a class="nav-link scrollto" href="#sign_in_x">Sign-Up</a>
+                    <!--      <a href="#about" class="get-started-btn scrollto">SignUp</a>-->
+                </th:block>
+
+                <th:block class="get-started-btn scrollto" th:unless="${session.memberInfo==null}">
+                    <span th:text="'&nbsp;&nbsp;&nbsp;&nbsp;'+${session.memberInfo.name + '님 환영합니다!'}"
+                          style="color: white; font: bold"></span>
+                    <a href="/logout" style="text-decoration: none">로그아웃</a>
+                </th:block>
+            </ul>
+            <i class="bi bi-list mobile-nav-toggle"></i>
+        </nav><!-- .navbar -->
+
+        <!--        <th:block class="get-started-btn scrollto" th:if="${session.memberInfo==null}">-->
+        <!--            &lt;!&ndash;      <a href="#about" class="get-started-btn scrollto">Login</a>&ndash;&gt;-->
+        <!--            <a class="get-started-btn scrollto" href="#contact">Sign-In</a>-->
+        <!--            <a class="get-started-btn scrollto" href="#sign_in_x">Sign-Up</a>-->
+        <!--            &lt;!&ndash;      <a href="#about" class="get-started-btn scrollto">SignUp</a>&ndash;&gt;-->
+        <!--        </th:block>-->
+
+        <!--        <th:block class="get-started-btn scrollto" th:unless="${session.memberInfo==null}">-->
+        <!--            <span th:text="${session.memberInfo.name + '님'}" style="color: white"></span>-->
+        <!--            <a href="/logout" style="text-decoration: none">로그아웃</a>-->
+        <!--        </th:block>-->
+        <a class="get-started-btn scrollto" href="/board">Community Board</a>
+    </div>
+</header><!-- End Header -->
+
+<!-- ======= Hero Section ======= -->
+<!--<section id="hero" class="d-flex align-items-center justify-content-center" style="background: url('/img/main3.jpg') no-repeat center/cover;">-->
+<section id="hero" class="d-flex align-items-center justify-content-center"
+         style="background: url('/img/main4.jpg') no-repeat center/cover;">
+    <!--<section id="hero" class="d-flex align-items-center justify-content-center" style="background: url('/img/main3.jpg') no-repeat center;">-->
+    <!--<section id="hero" class="d-flex align-items-center justify-content-center" style="background: url('/img/main.jpeg'); background-size: cover;">-->
+    <div class="container" data-aos="fade-up">
+
+        <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-xl-6 col-lg-8">
+                <h1>Tourist attractions, restaurants, hotels in Daegu<span></span></h1>
+                <h2>Welcome to Daegu</h2>
+            </div>
+        </div>
+
+        <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
+            <div class="col-xl-2 col-md-4">
+                <div class="icon-box">
+                    <i class="ri-store-line"></i>
+                    <!--            <h3><a href="">Hotel</a></h3>-->
+                    <h3><a class="nav-link scrollto" href="#services">Hotel</a></h3>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4">
+                <div class="icon-box">
+                    <i class="ri-bar-chart-box-line"></i>
+                    <h3><a href="#tours">Tour</a></h3>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4">
+                <div class="icon-box">
+                    <i class="ri-calendar-todo-line"></i>
+                    <h3><a class="nav-link scrollto " href="#portfolio">Food</a></h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section><!-- End Hero -->
+
+<main id="main">
+
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about">
+        <div class="container" data-aos="fade-up">
+
+            <div class="row">
+                <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left" data-aos-delay="100">
+<!--                    <img src="assets/img/about.jpg" class="img-fluid" alt="">-->
+                    <img src="/img/about.jpeg" class="img-fluid" alt="">
+                </div>
+                <div class="col-lg-6 pt-4 pt-lg-0 order-2 order-lg-1 content" data-aos="fade-right"
+                     data-aos-delay="100">
+                    <h3>우리는 대구 숙소, 맛집, 관광지 정보를 한 곳에서 손쉽게 찾을 수 있는 플랫폼을 제공하고 있습니다.</h3>
+                    <p class="fst-italic">
+                        우리 웹사이트의 목적은 대구 여행객들에게 편리하고 신뢰성 있는 정보를 제공하여 대구 여행을 더욱 즐겁고 효율적으로 만드는 것입니다.
+                    </p>
+                    <br>
+                    <ul>
+                        <li><i class="ri-check-double-line"></i><strong>숙소 정보: </strong>대구 내 다양한 숙소 옵션을 제공하며, 사용자가 예산, 위치, 시설 등에 따라 검색하고 비교할 수 있습니다. 이를 통해 여행자들은 편안하고 안전한 숙박 장소를 찾을 수 있습니다.
+                        </li>
+                        <br>
+                        <li><i class="ri-check-double-line"></i><strong> 맛집 정보: </strong>대구의 다양한 맛집을 소개하고, 음식 종류별로 추천을 제공합니다. 지역 특색 있는 음식과 레스토랑을 발견하고 대구의 풍부한 음식 문화를 경험할 수 있습니다.
+                        </li>
+                        <br>
+                        <li><i class="ri-check-double-line"></i><strong> 관광지 정보: </strong>대구의 주요 관광 명소와 문화 행사에 대한 정보를 제공하며, 지도와 함께 관광 일정을 계획하는 데 도움을 줍니다.
+                        </li>
+                    </ul>
+<!--                    <p>-->
+<!--                        Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit-->
+<!--                        in voluptate-->
+<!--                        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non-->
+<!--                        proident-->
+<!--                    </p>-->
+                </div>
+            </div>
+
+        </div>
+    </section><!-- End About Section -->
+
+
+    <!-- ======= Features Section ======= -->
+    <section id="features" class="features">
+        <div class="container" data-aos="fade-up">
+
+            <div class="row">
+                <div class="image col-lg-6" style='background-image: url("assets/img/features.jpg");'
+                     data-aos="fade-right"></div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+                    <div class="icon-box mt-5 mt-lg-0" data-aos="zoom-in" data-aos-delay="150">
+                        <i class="ri-check-double-line"></i>
+                        <h4>역사적 유산</h4>
+                        <p>대구는 1,600년 이상의 역사를 자랑하며, 경주와 함께 한국 역사의 중요한 장소 중 하나입니다. 경주의 석굴암과 함께 대구의 동성로와 대구 수성못 등이 관광 명소로 유명합니다.</p>
+                    </div>
+                    <div class="icon-box mt-5" data-aos="zoom-in" data-aos-delay="150">
+                        <i class="ri-check-double-line"></i>
+                        <h4>풍부한 문화</h4>
+                        <p>대구는 한국의 전통 문화와 현대 문화가 공존하는 곳으로, 대구 현대미술관과 같은 문화 시설들이 다양한 예술 작품을 전시하고 있습니다.</p>
+                    </div>
+                    <div class="icon-box mt-5" data-aos="zoom-in" data-aos-delay="150">
+                        <i class="ri-check-double-line"></i>
+                        <h4>자연 경관</h4>
+                        <p>대구 주변에는 아름다운 자연 경관이 펼쳐져 있으며, 팔공산과 함께 등산객들에게 인기 있는 목적지 중 하나입니다.</p>
+                    </div>
+                    <div class="icon-box mt-5" data-aos="zoom-in" data-aos-delay="150">
+                        <i class="ri-check-double-line"></i>
+                        <h4>축제와 이벤트</h4>
+                        <p>대구는 다양한 축제와 이벤트로 유명하며, 대구 국제 카니발과 대구 국제 오페라 축제 같은 문화 행사들이 매년 개최됩니다.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section><!-- End Features Section -->
+
+    <!-- ======= Services Section ======= -->
+    <section id="services" class="services">
+        <div class="container" data-aos="fade-up">
+
+            <div class="section-title">
+                <h2>Services</h2>
+                <p>Check Hotels</p>
+                <a href="/hotels">show hotels detail</a>
+            </div>
+
+            <div class="band">
+                <div class="item-1" th:each="hotelMainThumb : ${hotelMainThumb}">
+                    <a href="https://design.tutsplus.com/articles/international-artist-feature-malaysia--cms-26852"
+                       class="card">
+                        <div class="thumb"
+                             th:style="'background-image:url(' + ${hotelMainThumb.imgUrl} + '); background-size: cover;'"></div>
+                        <article>
+                            <h1 th:text="${hotelMainThumb.name}">International Artist Feature: Malaysia</h1>
+                            <span th:text="${hotelMainThumb.address}">Mary Winkler</span>
+                        </article>
+                    </a>
+                </div>
+
+
+                <div class="item-3" th:each="hotelThumbList : ${hotelThumbList}">
+                    <a href="https://design.tutsplus.com/articles/envato-tuts-community-challenge-created-by-you-july-edition--cms-26724"
+                       class="card">
+                        <div class="thumb" th:style="'background-image:url(' + ${hotelThumbList.imgUrl} + '); background-size: cover;'"></div>
+                        <article>
+                            <h1 th:text="${hotelThumbList.name}">Created by You, July Edition</h1>
+<!--                            <p th:text="${hotelThumbList.facilities + hotelThumbList.service}">Welcome to our monthly feature of fantastic tutorial results created by you, the Envato-->
+<!--                                Tuts+ community! </p>-->
+                            <span th:text="${hotelThumbList.address}">Melody Nieves</span>
+                        </article>
+                    </a>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!--        </div>-->
+    </section><!-- End Services Section -->
+    <section id="counts" class="counts">
+        <div class="container" data-aos="fade-up">
+
+            <div class="row no-gutters">
+                <div class="image col-xl-5 d-flex align-items-stretch justify-content-center justify-content-lg-start"
+                     data-aos="fade-right" data-aos-delay="100"
+                     style="background-image: url('/img/hotelMain.jpg')"></div>
+                <div class="col-xl-7 ps-4 ps-lg-5 pe-4 pe-lg-1 d-flex align-items-stretch" data-aos="fade-left"
+                     data-aos-delay="100">
+                    <div class="content d-flex flex-column justify-content-center">
+                        <h3>대구의 숙소를 소개합니다</h3>
+                        <p>
+                            <strong>대구의 다양한 숙소 중에서 여행 계획과 예산에 맞는 최적의 숙소를 찾아보세요.</strong>
+                        </p>
+                        <div class="row">
+
+                            <p><strong><br>안전한 지역: </strong>
+                                대구 내 다양한 숙소들은 대개 안전한 동네나 지역에 위치해 있습니다. <br>
+                                <strong>편리한 시설: </strong>
+                                숙소들은 다양한 편의시설을 갖추고 있어 편안한 숙박을 보장합니다. 무료 와이파이, 에어컨, TV, 욕실 시설 등이 대부분의 숙소에서 제공됩니다.<br>
+                                <strong>다양한 가격대: </strong>
+                                대구에서는 여러 가격대의 숙소를 찾을 수 있으므로 예산에 맞게 선택할 수 있습니다.<br>
+                                <strong>교통 편의성: </strong>
+                                대부분의 숙소는 대중 교통 수단이나 주요 관광 명소에 가까운 위치에 있어 이동이 용이합니다.<br>
+                                <strong>레스토랑과 상점 근처: </strong>
+                                주변에 음식점, 상점, 시장 등이 있어 식사나 쇼핑을 쉽게 즐길 수 있습니다.<br>
+                                <strong>예약 가능성: </strong>
+                                숙소는 보통 인터넷을 통해 사전 예약할 수 있으며, 숙소 웹사이트나 여행 예약 사이트에서 예약을 진행할 수 있습니다.
+
+                            </p>
+                        </div>
+                    </div><!-- End .content-->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======= Cta Section ======= -->
+<!--    <section id="cta" class="cta">-->
+<!--        <div class="container" data-aos="zoom-in">-->
+
+<!--            <div class="text-center">-->
+<!--                <h3>Call To Action</h3>-->
+<!--                <p> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla-->
+<!--                    pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit-->
+<!--                    anim id est laborum.</p>-->
+<!--                <a class="cta-btn" href="#">Call To Action</a>-->
+<!--            </div>-->
+
+<!--        </div>-->
+<!--    </section>&lt;!&ndash; End Cta Section &ndash;&gt;-->
+
+    <!-- ======= Tour Section ======= -->
+    <section id="tours" class="team">
+        <div class="container" data-aos="fade-up">
+
+            <div class="section-title">
+                <h2>Tour</h2>
+                <p>Check Daegu Tours</p>
+                <a href="/tours">show tours detail</a>
+            </div>
+
+            <div class="row">
+
+                <div class="support-grid"></div>
+
+<!--                <div class="band">-->
+                    <!--                    <div class="item-1">-->
+                    <!--                        <a href="https://design.tutsplus.com/articles/international-artist-feature-malaysia&#45;&#45;cms-26852" class="card">-->
+                    <!--                            <div class="thumb" style="background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/210284/flex-1.jpg);"></div>-->
+                    <!--                            <article>-->
+                    <!--                                <h1>International Artist Feature: Malaysia</h1>-->
+                    <!--                                <span>Mary Winkler</span>-->
+                    <!--                            </article>-->
+                    <!--                        </a>-->
+                    <!--                    </div>-->
+                    <!--                                    <div  th:each="tourList : ${tourList}" class="card" style="width: 18rem;">-->
+                    <!--                                        <div th:style="'background-image:url(' + ${tourList.imgUrl} + '); background-size: cover;'" class="card-img-top"></div>-->
+                    <!--                    &lt;!&ndash;                    <img th:style="'background-image:url(' + ${tourList.imgUrl} + '); background-size: cover;'" src="" class="card-img-top" alt="...">&ndash;&gt;-->
+                    <!--                                        <div class="card-body">-->
+                    <!--                                            <h5 class="card-title" th:text="${tourList.name}">Card title</h5>-->
+                    <!--                                            <p class="card-text" th:text="${tourList.courseInfoDetail}">Some quick example text to build on the card title and make up the bulk of the card's content.</p>-->
+                    <!--                                        </div>-->
+                    <!--                                        <ul class="list-group list-group-flush">-->
+                    <!--                                            <li class="list-group-item" th:text="${tourList.address}">An item</li>-->
+                    <!--                                            <li class="list-group-item" th:text="${tourList.tel}">A second item</li>-->
+                    <!--                                            <li class="list-group-item" th:text="${tourList.page}">A third item</li>-->
+                    <!--                                        </ul>-->
+                    <!--                                        <div class="card-body">-->
+                    <!--                                            <a href="#" class="card-link">Card link</a>-->
+                    <!--                                            <a href="#" class="card-link">Another link</a>-->
+                    <!--                                        </div>-->
+                    <!--                                    </div>-->
+                    <div class="band">
+                        <div class="item-1" th:each="tourMainThumb : ${tourMainThumb}">
+                            <a href="https://design.tutsplus.com/articles/international-artist-feature-malaysia--cms-26852"
+                               class="card">
+                                <div class="thumb"
+                                     th:style="'background-image:url(' + ${tourMainThumb.imgUrl} + '); background-size: cover;'"></div>
+                                <article>
+                                    <h1 th:text="${tourMainThumb.name}">International Artist Feature: Malaysia</h1>
+                                    <span th:text="${tourMainThumb.address}">Mary Winkler</span>
+                                </article>
+                            </a>
+                        </div>
+
+
+                        <div class="item-3" th:each="tourThumbList : ${tourThumbList}">
+                            <a href="https://design.tutsplus.com/articles/envato-tuts-community-challenge-created-by-you-july-edition--cms-26724"
+                               class="card">
+                                <div class="thumb" th:style="'background-image:url(' + ${tourThumbList.imgUrl} + '); background-size: cover;'"></div>
+                                <article>
+                                    <h1 th:text="${tourThumbList.name}">Created by You, July Edition</h1>
+                                    <!--                            <p th:text="${hotelThumbList.facilities + hotelThumbList.service}">Welcome to our monthly feature of fantastic tutorial results created by you, the Envato-->
+                                    <!--                                Tuts+ community! </p>-->
+                                    <span th:text="${tourThumbList.address}">Melody Nieves</span>
+                                </article>
+                            </a>
+                        </div>
+                    </div>
+<!--                    <div class="item-2" th:each="tour : ${tourList}">-->
+<!--                        <a th:href="${tour.page}" class="card">-->
+<!--                            <div class="thumb"-->
+<!--                                 th:style="'background-image:url(' + ${tour.imgUrl} + '); background-size: cover;'"></div>-->
+<!--                            <article>-->
+<!--                                <h1 th:text="${tour.name}">How to Conduct Remote Usability Testing</h1>-->
+<!--                                <span th:text="${tour.address}"></span>-->
+<!--                            </article>-->
+<!--                        </a>-->
+<!--                    </div>-->
+
+
+                    <!--                    <div class="item-3">-->
+                    <!--                        <a href="https://design.tutsplus.com/articles/envato-tuts-community-challenge-created-by-you-july-edition&#45;&#45;cms-26724" class="card">-->
+                    <!--                            <div class="thumb" style="background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/210284/flex-5.jpg);"></div>-->
+                    <!--                            <article>-->
+                    <!--                                <h1>Created by You, July Edition</h1>-->
+                    <!--                                <p>Welcome to our monthly feature of fantastic tutorial results created by you, the Envato Tuts+ community! </p>-->
+                    <!--                                <span>Melody Nieves</span>-->
+                    <!--                            </article>-->
+                    <!--                        </a>-->
+                    <!--                    </div>-->
+                    <!--                    <div class="item-4">-->
+                    <!--                        <a href="https://webdesign.tutsplus.com/tutorials/how-to-code-a-scrolling-alien-lander-website&#45;&#45;cms-26826" class="card">-->
+                    <!--                            <div class="thumb" style="background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/210284/landing.png);"></div>-->
+                    <!--                            <article>-->
+                    <!--                                <h1>How to Code a Scrolling “Alien Lander” Website</h1>-->
+                    <!--                                <p>We’ll be putting things together so that as you scroll down from the top of the page you’ll see an “Alien Lander” making its way to touch down.</p>-->
+                    <!--                                <span>Kezz Bracey</span>-->
+                    <!--                            </article>-->
+                    <!--                        </a>-->
+                    <!--                    </div>-->
+                    <!--                    <div class="item-5">-->
+                    <!--                        <a href="https://design.tutsplus.com/tutorials/stranger-things-inspired-text-effect&#45;&#45;cms-27139" class="card">-->
+                    <!--                            <div class="thumb" style="background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/210284/strange.jpg);"></div>-->
+                    <!--                            <article>-->
+                    <!--                                <h1>How to Create a “Stranger Things” Text Effect in Adobe Photoshop</h1>-->
+                    <!--                                <span>Rose</span>-->
+                    <!--                            </article>-->
+                    <!--                        </a>-->
+                    <!--                    </div>-->
+                    <!--                    <div class="item-6">-->
+                    <!--                        <a href="https://photography.tutsplus.com/articles/5-inspirational-business-portraits-and-how-to-make-your-own&#45;&#45;cms-27338" class="card">-->
+                    <!--                            <div class="thumb" style="background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/210284/flor.jpg);"></div>-->
+                    <!--                            <article>-->
+                    <!--                                <h1>5 Inspirational Business Portraits and How to Make Your Own</h1>-->
+
+                    <!--                                <span>Marie Gardiner</span>-->
+                    <!--                            </article>-->
+                    <!--                        </a>-->
+                    <!--                    </div>-->
+                    <!--                    <div class="item-7">-->
+                    <!--                        <a href="https://webdesign.tutsplus.com/articles/notes-from-behind-the-firewall-the-state-of-web-design-in-china&#45;&#45;cms-22281" class="card">-->
+                    <!--                            <div class="thumb" style="background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/210284/china.png);"></div>-->
+                    <!--                            <article>-->
+                    <!--                                <h1>Notes From Behind the Firewall: The State of Web Design in China</h1>-->
+                    <!--                                <span>Kendra Schaefer</span>-->
+                    <!--                            </article>-->
+                    <!--                        </a>-->
+                    <!--                    </div>-->
+<!--                </div>-->
+
+                <!--                <div  th:each="tourList : ${tourList}" class="card" style="width: 18rem;">-->
+                <!--&lt;!&ndash;                    <div th:style="'background-image:url(' + ${tourList.imgUrl} + '); background-size: cover;'" class="card-img-top"></div>&ndash;&gt;-->
+                <!--&lt;!&ndash;                    <img th:style="'background-image:url(' + ${tourList.imgUrl} + '); background-size: cover;'" src="" class="card-img-top" alt="...">&ndash;&gt;-->
+                <!--                    <div class="card-body">-->
+                <!--                        <h5 class="card-title" th:text="${tourList.name}">Card title</h5>-->
+                <!--                        <p class="card-text" th:text="${tourList.courseInfoDetail}">Some quick example text to build on the card title and make up the bulk of the card's content.</p>-->
+                <!--                    </div>-->
+                <!--                    <ul class="list-group list-group-flush">-->
+                <!--                        <li class="list-group-item" th:text="${tourList.address}">An item</li>-->
+                <!--                        <li class="list-group-item" th:text="${tourList.tel}">A second item</li>-->
+                <!--                        <li class="list-group-item" th:text="${tourList.page}">A third item</li>-->
+                <!--                    </ul>-->
+                <!--                    <div class="card-body">-->
+                <!--                        <a href="#" class="card-link">Card link</a>-->
+                <!--                        <a href="#" class="card-link">Another link</a>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+
+                <!--                <div class="col-lg-3 col-md-6 d-flex align-items-stretch">-->
+                <!--                    <div class="member" data-aos="fade-up" data-aos-delay="100">-->
+                <!--                        <div class="member-img">-->
+                <!--                            <img src="assets/img/team/team-1.jpg" class="img-fluid" alt="">-->
+                <!--                            <div class="social">-->
+                <!--                                <a href=""><i class="bi bi-twitter"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-facebook"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-instagram"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-linkedin"></i></a>-->
+                <!--                            </div>-->
+                <!--                        </div>-->
+                <!--                        <div class="member-info">-->
+                <!--                            <h4>Walter White</h4>-->
+                <!--                            <span>Chief Executive Officer</span>-->
+                <!--                        </div>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+
+                <!--                <div class="col-lg-3 col-md-6 d-flex align-items-stretch">-->
+                <!--                    <div class="member" data-aos="fade-up" data-aos-delay="200">-->
+                <!--                        <div class="member-img">-->
+                <!--                            <img src="assets/img/team/team-2.jpg" class="img-fluid" alt="">-->
+                <!--                            <div class="social">-->
+                <!--                                <a href=""><i class="bi bi-twitter"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-facebook"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-instagram"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-linkedin"></i></a>-->
+                <!--                            </div>-->
+                <!--                        </div>-->
+                <!--                        <div class="member-info">-->
+                <!--                            <h4>Sarah Jhonson</h4>-->
+                <!--                            <span>Product Manager</span>-->
+                <!--                        </div>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+
+                <!--                <div class="col-lg-3 col-md-6 d-flex align-items-stretch">-->
+                <!--                    <div class="member" data-aos="fade-up" data-aos-delay="300">-->
+                <!--                        <div class="member-img">-->
+                <!--                            <img src="assets/img/team/team-3.jpg" class="img-fluid" alt="">-->
+                <!--                            <div class="social">-->
+                <!--                                <a href=""><i class="bi bi-twitter"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-facebook"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-instagram"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-linkedin"></i></a>-->
+                <!--                            </div>-->
+                <!--                        </div>-->
+                <!--                        <div class="member-info">-->
+                <!--                            <h4>William Anderson</h4>-->
+                <!--                            <span>CTO</span>-->
+                <!--                        </div>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+
+                <!--                <div class="col-lg-3 col-md-6 d-flex align-items-stretch">-->
+                <!--                    <div class="member" data-aos="fade-up" data-aos-delay="400">-->
+                <!--                        <div class="member-img">-->
+                <!--                            <img src="assets/img/team/team-4.jpg" class="img-fluid" alt="">-->
+                <!--                            <div class="social">-->
+                <!--                                <a href=""><i class="bi bi-twitter"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-facebook"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-instagram"></i></a>-->
+                <!--                                <a href=""><i class="bi bi-linkedin"></i></a>-->
+                <!--                            </div>-->
+                <!--                        </div>-->
+                <!--                        <div class="member-info">-->
+                <!--                            <h4>Amanda Jepson</h4>-->
+                <!--                            <span>Accountant</span>-->
+                <!--                        </div>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+
+            </div>
+
+        </div>
+    </section><!-- End Team Section -->
+
+
+    <!-- ======= Portfolio Section ======= -->
+    <section id="portfolio" class="portfolio">
+        <div class="container" data-aos="fade-up">
+
+            <div class="section-title">
+                <h2>Foods</h2>
+                <p>Check Foods</p>
+                <a href="/foods">show foods detail</a>
+            </div>
+
+            <div class="row" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-lg-12 d-flex justify-content-center">
+                    <ul id="portfolio-flters">
+                        <li data-filter="*" class="filter-active">All</li>
+                        <li data-filter=".filter-app">Korean</li>
+                        <li data-filter=".filter-card">Western</li>
+                        <li data-filter=".filter-web">Caffee</li>
+                        <li data-filter=".filter-ch">Chinese</li>
+                        <li data-filter=".filter-jp">Japanese</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="200" id="foodContainer">
+
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-app">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/koreaFood.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>App 1</h4>-->
+                            <!--                            <p>App</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/koreaFood.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="삼겹살 볶음밥"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-web">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/caffee.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>Web 3</h4>-->
+                            <!--                            <p>Web</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/caffee.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="카페"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-card">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/westernFood.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>Card 2</h4>-->
+                            <!--                            <p>Card</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/westernFood.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="피자 파스타"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-jp">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/japanFood.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>Card 2</h4>-->
+                            <!--                            <p>Card</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/japanFood.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="소바"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-ch">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/chinaFood.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>App 1</h4>-->
+                            <!--                            <p>App</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/chinaFood.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="짜장면 탕수육"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-app">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/koreaFood2.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>App 2</h4>-->
+                            <!--                            <p>App</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/koreaFood2.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="막걸리"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-jp">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/japanFood2.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>Card 2</h4>-->
+                            <!--                            <p>Card</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/japanFood2.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="초밥"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-web">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/caffee2.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>Web 2</h4>-->
+                            <!--                            <p>Web</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/caffee2.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="디저트"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-app">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/koreafood3.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>App 3</h4>-->
+                            <!--                            <p>App</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/koreafood3.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="전병 막걸리"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-card">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/westernFood2.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>Card 1</h4>-->
+                            <!--                            <p>Card</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/westernFood2.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="피자"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-card">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/westernFood3.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>Card 3</h4>-->
+                            <!--                            <p>Card</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/westernFood3.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="잠봉뵈르"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-web">
+                    <div class="portfolio-wrap">
+                        <img src="/img/food/caffee4.jpeg" class="img-fluid" alt="">
+                        <div class="portfolio-info">
+                            <!--                            <h4>Web 3</h4>-->
+                            <!--                            <p>Web</p>-->
+                            <div class="portfolio-links">
+                                <a href="/img/food/caffee4.jpeg" data-gallery="portfolioGallery"
+                                   class="portfolio-lightbox" title="커피 케이크"><i class="bx bx-plus"></i></a>
+                                <!--                                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="food-content" style="max-width: 800px; margin: auto;">
+                    <div class="food-flexbox" style="display: flex; flex-wrap: wrap; gap: 1em;">
+                        <!--                    <div class="food-item" style="min-height: 250px; flex-basis: 300px; flex-grow: 0; background: #0dcaf0;">-->
+                        <!--                        <div><img src="" alt=""></div>-->
+                        <!--                        <div>food info</div>-->
+                        <!--                    </div>-->
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </section><!-- End Portfolio Section -->
+
+    <!-- ======= Counts Section ======= -->
+    <section id="counts" class="counts">
+        <div class="container" data-aos="fade-up">
+
+            <div class="row no-gutters">
+                <div class="image col-xl-5 d-flex align-items-stretch justify-content-center justify-content-lg-start"
+                     data-aos="fade-right" data-aos-delay="100"
+                     style="background-image: url('/img/food/foodMain.jpeg')">
+                </div>
+
+                <div class="col-xl-7 ps-4 ps-lg-5 pe-4 pe-lg-1 d-flex align-items-stretch" data-aos="fade-left"
+                     data-aos-delay="100">
+                    <div class="content d-flex flex-column justify-content-center">
+                        <h3>당신의 입맛을 사로잡을 음식</h3>
+                        <p>
+                            <strong>대구는 지역적인 특색을 가진 다양한 음식으로 가득 찬 도시로, 현지 음식을 맛보는 것은 대구를 방문하는 여행자에게 즐거운 경험이 될
+                                것입니다.</strong>
+                            <br>
+                        </p>
+                        <div class="row">
+                            <p><br>
+                                <strong>풍요로운 해산물: </strong>
+                                대구는 동해안에 위치해 있어 싱싱한 해산물로 유명합니다. 해초, 꽃게, 소라, 홍합, 게 등 다양한 해산물을 활용한 요리가 풍부하게 즐겨지며, 특히 회나 조림
+                                요리로 많이 섭취됩니다.<br>
+                                <strong>매콤한 양념: </strong>
+                                대구 음식은 전반적으로 매콤하고 강렬한 양념을 사용하는 특징이 있습니다. 특히 떡볶이나 닭발 등의 붉은 양념 소스가 특별한 인기를 끕니다.<br>
+                                <strong>현지 시장에서의 경험: </strong>
+                                대구의 전통 시장들은 현지 음식과 문화를 경험하기에 좋은 장소입니다. 시장 안에서는 다양한 길거리 음식과 간식을 즐길 수 있으며, 현지 주민들과 소통하면서
+                                현지 문화를 느낄 수 있습니다.<br>
+                                <strong>술과 함께: </strong>
+                                대구는 술을 즐기는 문화가 두드러집니다. 대구 소주는 대한민국에서 유명하며, 지역 맥주나 막걸리도 흔히 즐겨 마십니다. 현지 술집에서 다양한 안주와 함께 술을
+                                즐기는 것은 대구의 먹거리 문화의 중요한 부분입니다.<br>
+                            </p>
+                        </div>
+                    </div><!-- End .content-->
+                </div>
+            </div>
+
+        </div>
+    </section><!-- End Counts Section -->
+
+    <!-- ======= Testimonials Section ======= -->
+<!--    <section id="testimonials" class="testimonials">-->
+<!--        <div class="container" data-aos="zoom-in">-->
+
+<!--            <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">-->
+<!--                <div class="swiper-wrapper">-->
+
+<!--                    <div class="swiper-slide">-->
+<!--                        <div class="testimonial-item">-->
+<!--                            <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">-->
+<!--                            <h3>Saul Goodman</h3>-->
+<!--                            <h4>Ceo &amp; Founder</h4>-->
+<!--                            <p>-->
+<!--                                <i class="bx bxs-quote-alt-left quote-icon-left"></i>-->
+<!--                                Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit-->
+<!--                                rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam,-->
+<!--                                risus at semper.-->
+<!--                                <i class="bx bxs-quote-alt-right quote-icon-right"></i>-->
+<!--                            </p>-->
+<!--                        </div>-->
+<!--                    </div>&lt;!&ndash; End testimonial item &ndash;&gt;-->
+
+<!--                    <div class="swiper-slide">-->
+<!--                        <div class="testimonial-item">-->
+<!--                            <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">-->
+<!--                            <h3>Sara Wilsson</h3>-->
+<!--                            <h4>Designer</h4>-->
+<!--                            <p>-->
+<!--                                <i class="bx bxs-quote-alt-left quote-icon-left"></i>-->
+<!--                                Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid-->
+<!--                                cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet-->
+<!--                                legam anim culpa.-->
+<!--                                <i class="bx bxs-quote-alt-right quote-icon-right"></i>-->
+<!--                            </p>-->
+<!--                        </div>-->
+<!--                    </div>&lt;!&ndash; End testimonial item &ndash;&gt;-->
+
+<!--                    <div class="swiper-slide">-->
+<!--                        <div class="testimonial-item">-->
+<!--                            <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">-->
+<!--                            <h3>Jena Karlis</h3>-->
+<!--                            <h4>Store Owner</h4>-->
+<!--                            <p>-->
+<!--                                <i class="bx bxs-quote-alt-left quote-icon-left"></i>-->
+<!--                                Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam-->
+<!--                                duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.-->
+<!--                                <i class="bx bxs-quote-alt-right quote-icon-right"></i>-->
+<!--                            </p>-->
+<!--                        </div>-->
+<!--                    </div>&lt;!&ndash; End testimonial item &ndash;&gt;-->
+
+<!--                    <div class="swiper-slide">-->
+<!--                        <div class="testimonial-item">-->
+<!--                            <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">-->
+<!--                            <h3>Matt Brandon</h3>-->
+<!--                            <h4>Freelancer</h4>-->
+<!--                            <p>-->
+<!--                                <i class="bx bxs-quote-alt-left quote-icon-left"></i>-->
+<!--                                Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat-->
+<!--                                minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore-->
+<!--                                labore illum veniam.-->
+<!--                                <i class="bx bxs-quote-alt-right quote-icon-right"></i>-->
+<!--                            </p>-->
+<!--                        </div>-->
+<!--                    </div>&lt;!&ndash; End testimonial item &ndash;&gt;-->
+
+<!--                    <div class="swiper-slide">-->
+<!--                        <div class="testimonial-item">-->
+<!--                            <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">-->
+<!--                            <h3>John Larson</h3>-->
+<!--                            <h4>Entrepreneur</h4>-->
+<!--                            <p>-->
+<!--                                <i class="bx bxs-quote-alt-left quote-icon-left"></i>-->
+<!--                                Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster-->
+<!--                                veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam-->
+<!--                                culpa fore nisi cillum quid.-->
+<!--                                <i class="bx bxs-quote-alt-right quote-icon-right"></i>-->
+<!--                            </p>-->
+<!--                        </div>-->
+<!--                    </div>&lt;!&ndash; End testimonial item &ndash;&gt;-->
+<!--                </div>-->
+<!--                <div class="swiper-pagination"></div>-->
+<!--            </div>-->
+
+<!--        </div>-->
+<!--    </section>&lt;!&ndash; End Testimonials Section &ndash;&gt;-->
+
+
+    <!-- ======= Login Section ======= -->
+    <th:block th:if="${session.memberInfo==null}">
+        <section id="contact" class="contact">
+            <div class="container" data-aos="fade-up">
+
+                <div class="section-title">
+                    <h2>Login</h2>
+                    <p>Sign-in</p>
+                </div>
+
+
+                <div class="row mt-5">
+
+
+                    <div class="col-lg-8 mt-5 mt-lg-0" id="loginX">
+
+                        <form action="" method="" role="form" class="php-email-form">
+                            <div class="row">
+
+                                <!--                <div class="col-md-6 form-group">-->
+                                <input type="text" name="name" class="form-control" id="name" placeholder="ID" required>
+                                <!--                </div>-->
+                                <!--                <div class="col-md-6 form-group mt-3 mt-md-0">-->
+                                <input type="password" class="form-control" name="email" id="pw" placeholder="PASSWORD"
+                                       required>
+                                <!--                </div>-->
+                            </div>
+                            <div class="text-center">
+                                <button id="login_btn" type="submit">LOGIN</button>
+                            </div>
+
+                            <div id="api_border"></div>
+                            <div class="api">
+                                <a th:href="${kakaoLoginUrl}" class="kakaologin">
+                                    <svg width="48" height="48" viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet">
+                                        <g fill="none" fill-rule="evenodd">
+                                            <path fill="#FFEB00"
+                                                  d="M0 24C0 10.745 10.745 0 24 0s24 10.745 24 24-10.745 24-24 24S0 37.255 0 24z"></path>
+                                            <path fill="#3C2929"
+                                                  d="M24 11.277c8.284 0 15 5.306 15 11.85 0 6.545-6.716 11.85-15 11.85-.92 0-1.822-.066-2.697-.191l-6.081 4.105a.43.43 0 0 1-.674-.476l1.414-5.282C11.777 31.031 9 27.335 9 23.127c0-6.544 6.716-11.85 15-11.85zm6.22 8.407c-.416 0-.718.297-.718.707v5.939c0 .41.289.686.718.686.41 0 .718-.295.718-.686v-1.932l.515-.526 1.885 2.57c.277.374.426.54.691.568.037.003.075.005.112.005.154 0 .66-.04.716-.563.038-.293-.137-.52-.348-.796l-2.043-2.675 1.727-1.743.176-.196c.234-.26.353-.39.353-.587.009-.422-.34-.652-.687-.661-.274 0-.457.15-.57.262l-2.528 2.634v-2.3c0-.422-.288-.706-.717-.706zm-9.364 0c-.56 0-.918.432-1.067.837l-2.083 5.517a.84.84 0 0 0-.065.315c0 .372.31.663.706.663.359 0 .578-.162.69-.51l.321-.97h2.999l.313.982c.111.335.34.498.7.498.367 0 .655-.273.655-.62 0-.056-.017-.196-.081-.369l-2.019-5.508c-.187-.53-.577-.835-1.069-.835zm-2.92.064h-4.452c-.417 0-.642.337-.642.654 0 .3.168.652.642.652h1.51v5.21c0 .464.274.752.716.752.443 0 .718-.288.718-.751v-5.21h1.508c.474 0 .643-.352.643-.653 0-.317-.225-.654-.643-.654zm7.554-.064c-.442 0-.717.287-.717.75v5.707c0 .497.28.794.75.794h2.674c.434 0 .677-.321.686-.627a.642.642 0 0 0-.17-.479c-.122-.13-.3-.2-.516-.2h-1.99v-5.195c0-.463-.274-.75-.717-.75zm-4.628 1.306l.008.01 1.083 3.265h-2.192L20.842 21a.015.015 0 0 1 .028 0z"></path>
+                                        </g>
+                                    </svg>
+                                </a>
+                                <a th:href="${naverLoginUrl}" class="naverlogin">
+                                    <svg width="48" height="48" viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet">
+                                        <g fill="none" fill-rule="evenodd">
+                                            <path fill="#00C63B"
+                                                  d="M0 24C0 10.745 10.745 0 24 0s24 10.745 24 24-10.745 24-24 24S0 37.255 0 24z"></path>
+                                            <path fill="#FFF"
+                                                  d="M21 25.231V34h-7V15h7l6 8.769V15h7v19h-7l-6-8.769z"></path>
+                                        </g>
+                                    </svg>
+                                </a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </th:block>
+    <!-- End Contact Section -->
+
+    <!-- ======= Sign-up Section ======= -->
+    <th:block th:if="${session.memberInfo==null}">
+        <section id="sign_in_x" class="contact">
+            <div class="container" data-aos="fade-up">
+
+                <div class="section-title">
+                    <h2>Sign-up</h2>
+                    <p>Sign-up</p>
+                </div>
+
+
+                <div class="row mt-5">
+
+
+                    <div class="col-lg-8 mt-5 mt-lg-0" id="loginX">
+
+                        <form action="" role="form" class="php-email-form">
+                            <div class="row">
+
+                                <!--                <div class="col-md-6 form-group">-->
+                                <input type="text" name="name" class="form-control" id="name_x" placeholder="ID"
+                                       required>
+                                <!--                </div>-->
+                                <!--                <div class="col-md-6 form-group mt-3 mt-md-0">-->
+                                <input type="password" class="form-control" name="email" id="pw_x"
+                                       placeholder="PASSWORD" required>
+                                <!--                </div>-->
+                                <input type="password" class="form-control" name="pw2" id="pw2"
+                                       placeholder="PASSWORD CHECK" required>
+                            </div>
+                            <div class="text-center">
+                                <button id="sign_up_btn" type="submit">SIGN-UP</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </th:block><!-- End Sign-up Section -->
+
+</main><!-- End #main -->
+
+<!-- ======= Footer ======= -->
+<!--<footer id="footer">-->
+<!--    <div class="footer-top">-->
+<!--        <div class="container">-->
+<!--            <div class="row">-->
+
+<!--                <div class="col-lg-3 col-md-6">-->
+<!--                    <div class="footer-info">-->
+<!--                        <h3>Gp<span>.</span></h3>-->
+<!--                        <p>-->
+<!--                            A108 Adam Street <br>-->
+<!--                            NY 535022, USA<br><br>-->
+<!--                            <strong>Phone:</strong> +1 5589 55488 55<br>-->
+<!--                            <strong>Email:</strong> info@example.com<br>-->
+<!--                        </p>-->
+<!--                        <div class="social-links mt-3">-->
+<!--                            <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>-->
+<!--                            <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>-->
+<!--                            <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>-->
+<!--                            <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>-->
+<!--                            <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="col-lg-2 col-md-6 footer-links">-->
+<!--                    <h4>Useful Links</h4>-->
+<!--                    <ul>-->
+<!--                        <li><i class="bx bx-chevron-right"></i> <a href="#">Home</a></li>-->
+<!--                        <li><i class="bx bx-chevron-right"></i> <a href="#">About us</a></li>-->
+<!--                        <li><i class="bx bx-chevron-right"></i> <a href="#">Services</a></li>-->
+<!--                        <li><i class="bx bx-chevron-right"></i> <a href="#">Terms of service</a></li>-->
+<!--                        <li><i class="bx bx-chevron-right"></i> <a href="#">Privacy policy</a></li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+
+<!--                <div class="col-lg-3 col-md-6 footer-links">-->
+<!--                    <h4>Our Services</h4>-->
+<!--                    <ul>-->
+<!--                        <li><i class="bx bx-chevron-right"></i> <a href="#">Web Design</a></li>-->
+<!--                        <li><i class="bx bx-chevron-right"></i> <a href="#">Web Development</a></li>-->
+<!--                        <li><i class="bx bx-chevron-right"></i> <a href="#">Product Management</a></li>-->
+<!--                        <li><i class="bx bx-chevron-right"></i> <a href="#">Marketing</a></li>-->
+<!--                        <li><i class="bx bx-chevron-right"></i> <a href="#">Graphic Design</a></li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+
+<!--                <div class="col-lg-4 col-md-6 footer-newsletter">-->
+<!--                    <h4>Our Newsletter</h4>-->
+<!--                    <p>Tamen quem nulla quae legam multos aute sint culpa legam noster magna</p>-->
+<!--                    <form action="" method="post">-->
+<!--                        <input type="email" name="email"><input type="submit" value="Subscribe">-->
+<!--                    </form>-->
+
+<!--                </div>-->
+
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <div class="container">-->
+<!--        <div class="copyright">-->
+<!--            &copy; Copyright <strong><span>Gp</span></strong>. All Rights Reserved-->
+<!--        </div>-->
+<!--        <div class="credits">-->
+<!--            &lt;!&ndash; All the links in the footer should remain intact. &ndash;&gt;-->
+<!--            &lt;!&ndash; You can delete the links only if you purchased the pro version. &ndash;&gt;-->
+<!--            &lt;!&ndash; Licensing information: https://bootstrapmade.com/license/ &ndash;&gt;-->
+<!--            &lt;!&ndash; Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/gp-free-multipurpose-html-bootstrap-template/ &ndash;&gt;-->
+<!--            Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</footer>&lt;!&ndash; End Footer &ndash;&gt;-->
+
+<div id="preloader"></div>
+<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+        class="bi bi-arrow-up-short"></i></a>
+
+<!-- Vendor JS Files -->
+<script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+<script src="assets/vendor/aos/aos.js"></script>
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+<script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+<script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+<script src="assets/vendor/php-email-form/validate.js"></script>
+
+<!-- Template Main JS File -->
+<script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
